@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f6f6f4;
+  --ink: #17181a;
+  --muted: #5d6066;
+  --line: #d8d9d6;
+  --accent: #2a3fd1;
+  color-scheme: light;
+}
+.dark {
+  --paper: #121315;
+  --ink: #ececea;
+  --muted: #9a9da4;
+  --line: #2b2d31;
+  --accent: #8fa0ff;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-paper font-serif text-lg leading-relaxed text-ink antialiased; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
