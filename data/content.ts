@@ -60,7 +60,7 @@ export const projects: Project[] = [
       { label: "Play Store", href: "https://play.google.com/store/apps/details?id=com.ges.curnectgate" },
       { label: "App Store", href: "https://apps.apple.com/ng/app/curnectgate/id6761664988" },
     ],
-    image: "/placeholder.svg",
+    image: "/images/curnect-gate.png",
   },
   {
     slug: "buaconauto",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Riverpod", "GPS", "WebSockets", "Push notifications"],
     links: [],
-    image: "/placeholder.svg",
+    image: "/images/buacon-auto-main.png",
   },
   {
     slug: "itemcify",
@@ -110,6 +110,6 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Firebase Auth", "Cloud Firestore", "Figma"],
     links: [{ label: "Source on GitHub", href: "https://github.com/Ridwan093/anonymou_message" }],
-    image: "/placeholder.svg",
+    image: "/images/anonymous-messaging-app.jpg",
   },
 ];

@@ -4,14 +4,14 @@ import type { Project } from "@/data/content";
 export function ProjectItem({ project }: { project: Project }) {
   return (
     <article className="grid gap-6 border-t border-line py-10 md:grid-cols-12 md:gap-10">
-      <div className="md:col-span-5">
+      <div className="h-80 overflow-hidden rounded-sm border border-line md:col-span-5 md:h-[420px]">
         <Image
           src={project.image}
           alt={`${project.name} preview`}
           width={800}
           height={600}
           unoptimized
-          className="h-auto w-full rounded-sm border border-line"
+          className="h-full w-full object-cover"
         />
       </div>
       <div className="md:col-span-7">

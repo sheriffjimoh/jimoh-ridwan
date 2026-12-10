@@ -1,5 +1,5 @@
 import { ProjectItem } from "@/components/ProjectItem";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ResponsiveHeader } from "@/components/ResponsiveHeader";
 import { profile, projects, services } from "@/data/content";
 
 const sectionClass = "mx-auto w-full max-w-6xl px-6 py-16 md:px-10 md:py-24";
@@ -13,16 +13,7 @@ export default function Home() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
         Skip to content
       </a>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 font-sans text-sm font-medium md:px-10">
-        <span>{profile.name}</span>
-        <nav aria-label="Primary" className="flex items-center gap-6">
-          <a href="#services" className="hover:underline underline-offset-4">Services</a>
-          <a href="#work" className="hover:underline underline-offset-4">Work</a>
-          <a href="#timeline" className="hover:underline underline-offset-4">Timeline</a>
-          <a href="#contact" className="hover:underline underline-offset-4">Contact</a>
-          <ThemeToggle />
-        </nav>
-      </header>
+      <ResponsiveHeader name={profile.name} />
 
       <main id="main">
         <section className={`${sectionClass} pt-14 md:pt-24`}>
@@ -81,7 +72,7 @@ export default function Home() {
               {profile.email}
             </a>
           </p>
-          <p className="mt-4 text-muted">{profile.phone}</p>
+          {/* <p className="mt-4 text-muted">{profile.phone}</p> */}
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm font-medium">
             {profile.links.map((l) => (
               <li key={l.href}>
