@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ProjectItem } from "@/components/ProjectItem";
 import { ResponsiveHeader } from "@/components/ResponsiveHeader";
 import { profile, projects, services } from "@/data/content";
@@ -16,19 +17,41 @@ export default function Home() {
       <ResponsiveHeader name={profile.name} />
 
       <main id="main">
-        <section className={`${sectionClass} pt-14 md:pt-24`}>
-          <h1 className="font-sans text-[clamp(3.2rem,11vw,9rem)] font-semibold leading-[0.92] tracking-tighter">
-            {profile.name}
-          </h1>
-          <p className="mt-6 font-sans text-xl font-medium md:text-2xl">{profile.role}</p>
-          <p className="mt-6 max-w-2xl text-xl text-muted">{profile.intro}</p>
-          <div className="mt-10 flex flex-wrap gap-4 font-sans text-sm font-semibold">
-            <a href={profile.cv} download className="rounded-full bg-ink px-6 py-3 text-paper hover:opacity-85">
-              Download CV
-            </a>
-            <a href={`mailto:${profile.email}`} className="rounded-full border border-ink px-6 py-3 hover:bg-ink hover:text-paper">
-              Email me
-            </a>
+        <section className={`${sectionClass} relative min-h-[560px] overflow-hidden pt-14 md:min-h-[680px] md:pt-24`}>
+          <div className="absolute inset-0" aria-hidden="true">
+            <Image
+              src="/images/profile-pic.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center opacity-25 grayscale"
+            />
+            <div
+              className="absolute inset-0 z-10"
+              style={{
+                backgroundImage: "var(--background-pattern)",
+                backgroundRepeat: "repeat",
+                backgroundSize: "240px 240px",
+              }}
+            />
+            <div className="absolute inset-0 z-20 bg-paper/20" />
+          </div>
+
+          <div className="relative z-30 md:max-w-[58%]">
+            <h1 className="font-sans text-[clamp(3.2rem,8.5vw,7rem)] font-semibold leading-[0.92] tracking-tighter">
+              {profile.name}
+            </h1>
+            <p className="mt-6 font-sans text-xl font-medium md:text-2xl">{profile.role}</p>
+            <p className="mt-6 max-w-xl text-xl text-muted">{profile.intro}</p>
+            <div className="mt-10 flex flex-wrap gap-4 font-sans text-sm font-semibold">
+              <a href={profile.cv} download className="rounded-full bg-ink px-6 py-3 text-paper hover:opacity-85">
+                Download CV
+              </a>
+              <a href={`mailto:${profile.email}`} className="rounded-full border border-ink px-6 py-3 hover:bg-ink hover:text-paper">
+                Email me
+              </a>
+            </div>
           </div>
         </section>
 

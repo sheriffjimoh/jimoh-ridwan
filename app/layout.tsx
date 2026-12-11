@@ -6,11 +6,18 @@ import { profile } from "@/data/content";
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ? process.env.NEXT_PUBLIC_SITE_URL
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
   },
   title: {
     default: `${profile.name} | ${profile.role}`,
@@ -50,11 +57,20 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: `${profile.name} Portfolio`,
+    images: [
+      {
+        url: "/images/profile-pic.jpg",
+        width: 512,
+        height: 288,
+        alt: `${profile.name} profile`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${profile.name} | ${profile.role}`,
     description: profile.intro,
+    images: ["/images/profile-pic.jpg"],
   },
 };
 

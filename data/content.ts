@@ -18,7 +18,7 @@ export const profile = {
     "I take mobile products from Figma prototype to the app stores, with real-time features such as live tracking, chat and push notifications.",
   email: "koreder093@gmail.com",
   phone: "+234 813 037 6047",
-  cv: "/Jimoh-Ridwan-CV.pdf",
+  cv: "https://docs.google.com/document/d/1t1SCPoGMgXOzpAiRhIjMDJkGrHH5zPxCE_4kaChECGY/edit?usp=drivesdk",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/jimoh-ridwan-53b127240" },
     { label: "GitHub", href: "https://github.com/Ridwan093" },
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     ],
     stack: ["Flutter", "Riverpod", "REST", "WebSockets", "Push notifications"],
     links: [],
-    image: "/placeholder.svg",
+    image: "/images/itemcify.jpg",
   },
   {
     slug: "anonymous-messaging",
